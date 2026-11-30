@@ -518,7 +518,7 @@ bool AutoUpdateChecker::TriggerUpdate(const std::string& zip_path, const Restart
   const std::string staged_app = StagedUpdaterAppPath();
   File::DeleteDirRecursively(staged_app);
   File::CreateFullPath(staged_app);
-  if (!File::CopyDir(src_updater, staged_app))
+  if (!File::Copy(src_updater, staged_app))
   {
     SetError(error_out, "Unable to stage Dolphin Updater.app.");
     return false;

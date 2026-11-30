@@ -321,7 +321,7 @@ bool CommitStagedUpdate(const std::string& staging_dir, const std::string& insta
     {
       if (errno == EXDEV)
       {
-        if (!File::Copy(src, dst))
+        if (!File::Copy(src, dst, true))
         {
           SetError(error_out, fmt::format("Failed to copy '{}' to '{}'.", src, dst));
           return false;
